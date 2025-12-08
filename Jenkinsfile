@@ -9,8 +9,10 @@ pipeline {
             dockerImage.push()
           }
         }
+
       }
     }
+
     stage('DockerBuildPublish backend') {
       steps {
         script {
@@ -19,14 +21,18 @@ pipeline {
             dockerImage.push()
           }
         }
+
       }
     }
+
     stage('Deploy') {
       steps {
         sh '''cp docker-compose.yaml /var/jenkins_home/jenkins_workspace/ansible/.
-        ansible-playbook -i /var/jenkins_home/jenkins_workspace/ansible/hosts.ini /var/jenkins_home/jenkins_workspace/ansible/deploy.yml
-        '''
+cp -r db /var/jenkins_home/jenkins_workspace/ansible/.
+ansible-playbook -i /var/jenkins_home/jenkins_workspace/ansible/hosts.ini /var/jenkins_home/jenkins_workspace/ansible/deploy.yml
+'''
       }
     }
+
   }
 }
